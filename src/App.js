@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import "./styles/App.css"
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Home from './components/Home';
+import Cart from './components/Cart';
+import Search from './components/Search';
+import Nav from './components/Nav';
+import Catogerious from './components/Catogerious';
+import OrderStatusBarVertical from "./components/Order";
+import Profile from "./components/Profile";
+import Reviews from './components/Reviews';
+import ContactUs from './components/Contact';
 
-function App() {
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+    <BrowserRouter>
+      <Nav />
+      <Routes>
+        <Route path='/' element={<Home />} />
+        <Route path='cart' element={<Cart />} />
+        <Route path='search' element={<Search />} />
+        <Route path='catogerious' element={<Catogerious />} />
+        <Route path='orderstatus' element={<OrderStatusBarVertical />} />
+        <Route path='profile' element={<Profile />} />
+        <Route path='reviews' element={<Reviews />} />
+        <Route path='contact' element={<ContactUs />} />
 
-export default App;
+
+        <Route path='profile/orderstatus' element={<OrderStatusBarVertical />} />
+        <Route path='profile/contact' element={<ContactUs />} />
+      </Routes>
+
+    </BrowserRouter>
+  )
+}
