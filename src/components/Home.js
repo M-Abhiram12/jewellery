@@ -27,7 +27,7 @@ export default function Home() {
         }
         fetchData()
         dispatch(setShownav(false))
-    }, [])
+    }, [dispatch])
 
     return (
         <div className='main_home'>
